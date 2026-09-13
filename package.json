@@ -4,6 +4,8 @@
   "main": "index.js",
   "scripts": {
     "dev": "node src/server.js",
+    "format:fix": "prettier . --write",
+    "format:check": "prettier . --check",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "Shubham Revagade <shubhamrmlengineer@gmail.com>",
@@ -11,6 +13,7 @@
   "description": "",
   "devDependencies": {
     "@types/node": "^26.5.1",
+    "prettier": "3.9.6",
     "typescript": "^7.0.2"
   }
 }
