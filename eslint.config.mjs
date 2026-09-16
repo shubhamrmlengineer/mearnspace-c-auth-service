@@ -1,30 +1,23 @@
 // @ts-check
 
-import js from '@eslint/js';
-import { defineConfig } from 'eslint/config';
-import tseslint from 'typescript-eslint';
+import js from '@eslint/js'
+import { defineConfig } from 'eslint/config'
+import tseslint from 'typescript-eslint'
 
 export default defineConfig({
-  files: ['**/*.{js,ts}'],
+    files: ['**/*.{js,ts}'],
 
-  extends: [
-    js.configs.recommended,
-    tseslint.configs.recommendedTypeChecked,
-  ],
+    extends: [js.configs.recommended, tseslint.configs.recommendedTypeChecked],
 
-  ignores: [
-    'node_modules/**',
-    'dist/**',
-    'eslint.config.mjs'
-  ],
+    ignores: ['node_modules/**', 'dist/**', 'eslint.config.mjs'],
 
-  languageOptions: {
-    parserOptions: {
-      projectService: true,
+    languageOptions: {
+        parserOptions: {
+            projectService: true,
+        },
     },
-  },
-  rules: {
-    // 'no-console': 'off',
-    'dot-notation': 'error'
-  },
-});
+    rules: {
+        'no-console': 'error',
+        'dot-notation': 'error',
+    },
+})
