@@ -1,3 +1,17 @@
-import { Config } from './config/index.js'
+import app from './app'
+import { Config } from './config/index'
 
-console.log(Config.PORT)
+const startServer = () => {
+    const PORT = Config.PORT
+
+    try {
+        app.listen(PORT, () => {
+            console.log('Server started on port', PORT)
+        })
+    } catch (error) {
+        console.error('Error starting server:', error)
+        process.exit(1)
+    }
+}
+
+startServer()

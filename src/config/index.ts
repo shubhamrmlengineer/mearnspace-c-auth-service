@@ -1,10 +1,9 @@
-import { config } from 'dotenv'
+import 'dotenv/config'
 
-config()
+interface AppConfig {
+    PORT: number
+}
 
-const { PORT, NODE_ENV } = process.env
-
-export const Config = {
-    PORT,
-    NODE_ENV,
+export const Config: AppConfig = {
+    PORT: Number(process.env.PORT) || 5500,
 }
