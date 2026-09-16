@@ -1,5 +1,13 @@
 function welcome(name: string) {
-  console.log("welcome", name);
+    console.log('hello')
+
+    const user = {
+        name: 'Rakesh',
+    }
+
+    const fname = user.name
+
+    return name + fname
 }
 
-welcome("Shubham");
+welcome('Shubham')
