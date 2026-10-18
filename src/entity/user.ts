@@ -1,14 +1,14 @@
 import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm'
 
-@Entity()
+@Entity({ name: 'users' })
 export class User {
     @PrimaryGeneratedColumn()
     id!: number
 
-    @Column({ length: 100 })
+    @Column()
     firstName!: string
 
-    @Column({ length: 100 })
+    @Column()
     lastName!: string
 
     @Column({ unique: true })
