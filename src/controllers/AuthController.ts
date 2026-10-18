@@ -2,6 +2,7 @@ import { NextFunction, Response } from 'express'
 import { RegisterUserRequest } from '../types'
 import { UserService } from '../services/userService'
 import { Logger } from 'winston'
+import { Roles } from '../constants'
 
 export class AuthController {
     constructor(
@@ -22,6 +23,7 @@ export class AuthController {
                 lastName,
                 email,
                 password,
+                role: Roles.CUSTOMER,
             })
 
             this.logger.info('User has been registered', { userId: user?.id })

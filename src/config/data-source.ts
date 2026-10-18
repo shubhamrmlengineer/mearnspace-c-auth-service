@@ -11,7 +11,7 @@ export const AppDataSource = new DataSource({
     password: Config.DB_PASSWORD!,
     database: Config.DB_NAME!,
     // Disable synchronize in production
-    synchronize: Config.NODE_ENV === 'production' ? false : true,
+    synchronize: false,
     logging: false,
     entities: [User],
     migrations: [],
