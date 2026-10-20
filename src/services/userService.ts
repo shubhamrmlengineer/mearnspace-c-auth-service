@@ -2,14 +2,32 @@ import { Repository } from 'typeorm'
 import { User } from '../entity/user'
 import { UserData } from '../types'
 import createHttpError from 'http-errors'
+import bcrypt from 'bcrypt'
 
 export class UserService {
     constructor(private userRepository: Repository<User>) {}
 
-    async create(data: UserData) {
-        const user = this.userRepository.create(data)
+    async create({ firstName, lastName, email, password, role }: UserData) {
+        const user = await this.userRepository.findOne({
+            where: { email: email },
+        })
+        if (user) {
+            const err = createHttpError(400, 'Email is already exists')
+            throw err
+        }
+
+        // Hash the password
+        const saultRound = 10
+        const hashedPassword = await bcrypt.hash(password, saultRound)
+
         try {
-            return await this.userRepository.save(user)
+            return await this.userRepository.save({
+                firstName,
+                lastName,
+                email,
+                password: hashedPassword,
+                role,
+            })
 
             // eslint-disable-next-line @typescript-eslint/no-unused-vars
         } catch (err) {
