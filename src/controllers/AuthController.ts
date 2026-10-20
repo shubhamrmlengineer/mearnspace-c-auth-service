@@ -3,6 +3,7 @@ import { RegisterUserRequest } from '../types'
 import { UserService } from '../services/userService'
 import { Logger } from 'winston'
 import { Roles } from '../constants'
+import { validationResult } from 'express-validator'
 
 export class AuthController {
     constructor(
@@ -15,7 +16,14 @@ export class AuthController {
         res: Response,
         next: NextFunction,
     ) {
+        // validation
+        const result = validationResult(req)
+        if (!result.isEmpty()) {
+            return res.status(400).json({ errors: result.array() })
+        }
+
         const { firstName, lastName, email, password } = req.body
+
         this.logger.debug('Registering user', { firstName, lastName, email })
         try {
             const user = await this.userService.create({
