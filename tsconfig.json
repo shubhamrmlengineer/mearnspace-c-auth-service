@@ -1,6 +1,6 @@
 {
     "compilerOptions": {
-        "rootDir": "./src",
+        "rootDir": ".",
         "outDir": "./dist",
         "module": "commonjs",
         "target": "es2022",
@@ -16,6 +16,8 @@
         "skipLibCheck": true,
         "experimentalDecorators": true,
         "emitDecoratorMetadata": true,
-        "strictPropertyInitialization": false,
-    }
+        "strictPropertyInitialization": false
+    },
+    "include": ["src/**/*.ts", "tests/**/*.ts","*.spec.ts"],
+    "exclude": ["node_modules", "dist"]
 }
