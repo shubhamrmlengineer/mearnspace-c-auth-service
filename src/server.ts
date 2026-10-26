@@ -12,9 +12,14 @@ const startServer = async () => {
         app.listen(PORT, () => {
             logger.info('Server Listening on port', { port: PORT })
         })
-    } catch (error) {
-        console.error('Error starting server:', error)
-        process.exit(1)
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            console.error('Error starting server:', error)
+            logger.error('Error starting server:', error.message)
+            setTimeout(() => {
+                process.exit(1)
+            }, 1000)
+        }
     }
 }
 
