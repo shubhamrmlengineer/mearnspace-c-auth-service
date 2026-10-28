@@ -8,6 +8,10 @@ import { Request, Response, NextFunction } from 'express'
 import registerValidator from '../validators/register-validator'
 import { TokenService } from '../services/tokenService'
 import { RefreshToken } from '../entity/RefreshToken'
+import loginValidator from '../validators/login-validator'
+import { CredentialService } from '../services/credentialService'
+import authenticate from '../../middleware/authenticate'
+import { AuthRequest } from '../types'
 
 const router = express.Router()
 
@@ -15,13 +19,32 @@ const userRepository = AppDataSource.getRepository(User)
 const userService = new UserService(userRepository)
 const refreshTokenRepository = AppDataSource.getRepository(RefreshToken)
 const tokenService = new TokenService(refreshTokenRepository)
-const authController = new AuthController(userService, logger, tokenService)
+const credentialService = new CredentialService()
+const authController = new AuthController(
+    userService,
+    logger,
+    tokenService,
+    credentialService,
+)
 
 router.post(
     '/register',
     registerValidator,
     (req: Request, res: Response, next: NextFunction) =>
         authController.register(req, res, next),
+)
+
+router.post(
+    '/login',
+    loginValidator,
+    (req: Request, res: Response, next: NextFunction) =>
+        authController.login(req, res, next),
+)
+
+// authenticate middleware used for accessing the protected route
+// it will check the access token from the cookies
+router.get('/self', authenticate, (req: Request, res: Response) =>
+    authController.self(req as AuthRequest, res),
 )
 
 export default router

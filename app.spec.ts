@@ -1,6 +1,10 @@
 import app from './src/app'
 import { calculateDiscount } from './src/utils'
 import request from 'supertest'
+jest.mock('./middleware/authenticate', () => ({
+    __esModule: true,
+    default: (_req: unknown, _res: unknown, next: () => void) => next(),
+}))
 
 describe.skip('App', () => {
     it('should return correct discount amount', () => {

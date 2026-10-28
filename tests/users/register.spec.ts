@@ -6,6 +6,10 @@ import { User } from '../../src/entity/user'
 import { Roles } from '../../src/constants'
 import { isJwt } from '../utils'
 import { RefreshToken } from '../../src/entity/RefreshToken'
+jest.mock('../../middleware/authenticate', () => ({
+    __esModule: true,
+    default: (_req: unknown, _res: unknown, next: () => void) => next(),
+}))
 
 describe('POST /auth/register', () => {
     let connection: DataSource
