@@ -138,6 +138,8 @@ dist
 # pnpm
 .pnpm-store
 
+public/
+
 # yarn v3
 .pnp.*
 .yarn/*

@@ -5,20 +5,6 @@ import app from '../../src/app'
 import { User } from '../../src/entity/user'
 import { Roles } from '../../src/constants'
 import createJWKSMock from 'mock-jwks'
-import { AuthRequest } from '../../src/types'
-
-jest.mock('../../middleware/authenticate', () => ({
-    __esModule: true,
-    default: (req: AuthRequest, _res: unknown, next: () => void) => {
-        req.auth = {
-            id: 1,
-            //   email: 'test@mern.space',
-            role: 'CUSTOMER',
-            sub: '1',
-        }
-        next()
-    },
-}))
 
 describe('GET /auth/self', () => {
     let connection: DataSource
@@ -119,6 +105,26 @@ describe('GET /auth/self', () => {
             expect(response.body as Record<string, string>).not.toHaveProperty(
                 'password',
             )
+        })
+
+        it('should return 401 status code if token does not exists', async () => {
+            // Register user
+            const userData = {
+                firstName: 'Rakesh',
+                lastName: 'K',
+                email: 'rakesh@mern.space',
+                password: 'password',
+            }
+            const userRepository = connection.getRepository(User)
+            await userRepository.save({
+                ...userData,
+                role: Roles.CUSTOMER,
+            })
+
+            // Add token to cookie
+            const response = await request(app).get('/auth/self').send()
+            // Assert
+            expect(response.statusCode).toBe(401)
         })
     })
 })
