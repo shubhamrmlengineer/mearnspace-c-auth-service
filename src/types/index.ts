@@ -14,9 +14,18 @@ export interface RegisterUserRequest extends Request {
 
 export interface AuthRequest extends Request {
     auth: {
-        id: number
-        // email:string,
+        id?: string
         role: string
         sub: string
     }
+}
+
+export type AuthCookie = {
+    accessToken: string
+    refreshToken: string
+}
+
+export interface IrefreshTokenPayload {
+    id: number
+    sub: string
 }

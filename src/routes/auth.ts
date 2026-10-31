@@ -12,6 +12,7 @@ import loginValidator from '../validators/login-validator'
 import { CredentialService } from '../services/credentialService'
 import authenticate from '../../middleware/authenticate'
 import { AuthRequest } from '../types'
+import validateRefreshToken from '../../middleware/validateRefreshToken'
 
 const router = express.Router()
 
@@ -45,6 +46,13 @@ router.post(
 // it will check the access token from the cookies
 router.get('/self', authenticate, (req: Request, res: Response) =>
     authController.self(req as AuthRequest, res),
+)
+
+router.post(
+    '/refresh',
+    validateRefreshToken,
+    (req: Request, res: Response, next: NextFunction) =>
+        authController.refresh(req as AuthRequest, res, next),
 )
 
 export default router
