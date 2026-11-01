@@ -8,7 +8,7 @@ import {
 } from 'typeorm'
 import { User } from './user'
 
-@Entity({ name: 'refresh_tokens' })
+@Entity({ name: 'refreshTokens' })
 export class RefreshToken {
     @PrimaryGeneratedColumn()
     id!: number
