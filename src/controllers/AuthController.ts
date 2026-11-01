@@ -210,4 +210,21 @@ export class AuthController {
             return
         }
     }
+
+    async logout(req: AuthRequest, res: Response, next: NextFunction) {
+        try {
+            // delete refresh token
+            await this.tokenService.deleteRefreshToken(Number(req.auth.id))
+            this.logger.info('User has been logged out', { id: req.auth.sub })
+
+            // clear cookies
+            res.clearCookie('accessToken')
+            res.clearCookie('refreshToken')
+
+            return res.json({ message: 'Logged out successfully' })
+        } catch (err) {
+            next(err)
+            return
+        }
+    }
 }
