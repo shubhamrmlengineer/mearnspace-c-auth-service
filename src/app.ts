@@ -3,6 +3,7 @@ import express, { NextFunction, Request, Response } from 'express'
 import logger from './config/logger'
 import { HttpError } from 'http-errors'
 import authRouter from './routes/auth'
+import tenantRouter from './routes/tenant'
 import cookieParser from 'cookie-parser'
 import path from 'path'
 
@@ -22,6 +23,7 @@ app.get('/', (req, res) => {
 })
 
 app.use('/auth', authRouter)
+app.use('/tenants', tenantRouter)
 
 // Global error handler
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
