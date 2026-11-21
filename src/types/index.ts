@@ -29,3 +29,12 @@ export interface IrefreshTokenPayload {
     id: number
     sub: string
 }
+
+export interface ITenant {
+    name: string
+    address: string
+}
+
+export interface CreateTenantRequest extends Request {
+    body: ITenant
+}
