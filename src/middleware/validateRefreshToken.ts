@@ -1,10 +1,10 @@
 import { expressjwt } from 'express-jwt'
-import { Config } from '../src/config'
+import { Config } from '../config'
 import { Request } from 'express'
-import { AuthCookie, IrefreshTokenPayload } from '../src/types'
-import { RefreshToken } from '../src/entity/RefreshToken'
-import { AppDataSource } from '../src/config/data-source'
-import logger from '../src/config/logger'
+import { AuthCookie, IrefreshTokenPayload } from '../types'
+import { RefreshToken } from '../entity/RefreshToken'
+import { AppDataSource } from '../config/data-source'
+import logger from '../config/logger'
 
 export default expressjwt({
     secret: Config.REFRESH_TOKEN_SECRET!,

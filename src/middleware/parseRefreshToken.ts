@@ -1,7 +1,7 @@
 import { expressjwt } from 'express-jwt'
-import { Config } from '../src/config'
+import { Config } from '../config'
 import { Request } from 'express'
-import { AuthCookie } from '../src/types'
+import { AuthCookie } from '../types'
 
 export default expressjwt({
     secret: Config.REFRESH_TOKEN_SECRET!,

@@ -10,10 +10,10 @@ import { TokenService } from '../services/tokenService'
 import { RefreshToken } from '../entity/RefreshToken'
 import loginValidator from '../validators/login-validator'
 import { CredentialService } from '../services/credentialService'
-import authenticate from '../../middleware/authenticate'
+import authenticate from '../middleware/authenticate'
 import { AuthRequest } from '../types'
-import validateRefreshToken from '../../middleware/validateRefreshToken'
-import parsedRefreshToken from '../../middleware/parseRefreshToken'
+import validateRefreshToken from '../middleware/validateRefreshToken'
+import parsedRefreshToken from '../middleware/parseRefreshToken'
 
 const router = express.Router()
 
