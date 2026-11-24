@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express'
-import { TenantService } from '../services/TenantService'
+import { TenantService } from '../services/tenantService'
 import { CreateTenantRequest, TenantQueryParams } from '../types'
 import { Logger } from 'winston'
 import createHttpError from 'http-errors'

@@ -4,10 +4,11 @@
    "main": "index.js",
    "scripts": {
       "dev": "cross-env NODE_ENV=dev nodemon -L --exec ts-node src/server.ts",
+      "build":"tsc",
       "format:fix": "prettier . --write",
       "format:check": "prettier . --check",
-      "lint:fix": "eslint . --fix",
-      "lint:check": "eslint .",
+      "lint:fix": "eslint src tests --fix",
+      "lint:check": "eslint src tests",
       "test": "jest --watch --runInBand",
       "prepare": "husky",
       "start": "ts-node src/index.ts",
@@ -46,9 +47,9 @@
    },
    "lint-staged": {
       "*.ts": [
-         "npm run format:fix",
-         "npm run lint:fix"
-      ]
+            "prettier --write",
+            "eslint --fix"
+        ]
    },
    "dependencies": {
       "bcrypt": "^6.0.0",

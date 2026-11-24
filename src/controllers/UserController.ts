@@ -1,14 +1,9 @@
 import { NextFunction, Request, Response } from 'express'
-import {
-    CreateUserRequest,
-    UpdateUserRequest,
-    UserData,
-    UserQueryParams,
-} from '../types'
+import { CreateUserRequest, UpdateUserRequest, UserQueryParams } from '../types'
 import createHttpError from 'http-errors'
 import { Logger } from 'winston'
 import { matchedData, validationResult } from 'express-validator'
-import { UserService } from '../services/UserService'
+import { UserService } from '../services/userService'
 
 export class UserController {
     constructor(
@@ -33,7 +28,7 @@ export class UserController {
                 password,
                 role,
                 tenantId,
-            } as UserData)
+            })
             res.status(201).json({ id: user.id })
         } catch (err) {
             next(err)

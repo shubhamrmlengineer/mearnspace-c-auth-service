@@ -5,7 +5,7 @@ import express, {
     Response,
 } from 'express'
 import { TenantController } from '../controllers/TenantController'
-import { TenantService } from '../services/TenantService'
+import { TenantService } from '../services/tenantService'
 import { AppDataSource } from '../config/data-source'
 import { Tenant } from '../entity/Tenant'
 import logger from '../config/logger'

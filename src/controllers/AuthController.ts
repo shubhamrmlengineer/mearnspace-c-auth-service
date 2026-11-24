@@ -5,9 +5,9 @@ import { Roles } from '../constants'
 import { validationResult } from 'express-validator'
 import { JwtPayload } from 'jsonwebtoken'
 import createHttpError from 'http-errors'
-import { UserService } from '../services/UserService'
-import { TokenService } from '../services/TokenService'
-import { CredentialService } from '../services/CredentialService'
+import { UserService } from '../services/userService'
+import { TokenService } from '../services/tokenService'
+import { CredentialService } from '../services/credentialService'
 
 export class AuthController {
     constructor(
