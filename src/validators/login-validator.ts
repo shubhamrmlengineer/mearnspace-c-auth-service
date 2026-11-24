@@ -1,19 +1,18 @@
 import { checkSchema } from 'express-validator'
 
-// export const registerValidator = [
-//     body('email').notEmpty().withMessage('Email is required!')
-// ]
-
 export default checkSchema({
     email: {
-        errorMessage: 'Email is required',
-        notEmpty: true,
         trim: true,
-        isEmail: true,
+        errorMessage: 'Email is required!',
+        notEmpty: true,
+        isEmail: {
+            errorMessage: 'Email should be a valid email',
+        },
     },
     password: {
-        errorMessage: 'Password is required',
-        notEmpty: true,
         trim: true,
+        errorMessage: 'Last name is required!',
+        notEmpty: true,
     },
 })
+// export default [body("email").notEmpty().withMessage("Email is required!")];

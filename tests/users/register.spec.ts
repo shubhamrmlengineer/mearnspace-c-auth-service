@@ -2,10 +2,10 @@ import request from 'supertest'
 import app from '../../src/app'
 import { DataSource } from 'typeorm'
 import { AppDataSource } from '../../src/config/data-source'
-import { User } from '../../src/entity/user'
 import { Roles } from '../../src/constants'
 import { isJwt } from '../utils'
 import { RefreshToken } from '../../src/entity/RefreshToken'
+import { User } from '../../src/entity/User'
 
 describe('POST /auth/register', () => {
     let connection: DataSource
@@ -136,7 +136,7 @@ describe('POST /auth/register', () => {
 
             // Assert
             const userRepository = connection.getRepository(User)
-            const users = await userRepository.find()
+            const users = await userRepository.find({ select: ['password'] })
 
             expect(users[0]?.password).not.toBe(userData.password)
             expect(users[0]?.password).toHaveLength(60)

@@ -2,9 +2,9 @@ import { DataSource } from 'typeorm'
 import request from 'supertest'
 import { AppDataSource } from '../../src/config/data-source'
 import app from '../../src/app'
-import { User } from '../../src/entity/user'
 import { Roles } from '../../src/constants'
 import createJWKSMock from 'mock-jwks'
+import { User } from '../../src/entity/User'
 
 describe('GET /auth/self', () => {
     let connection: DataSource

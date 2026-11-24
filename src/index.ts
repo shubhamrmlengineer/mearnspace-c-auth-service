@@ -1,5 +1,5 @@
 import { AppDataSource } from './config/data-source'
-import { User } from './entity/user'
+import { User } from './entity/User'
 
 AppDataSource.initialize()
     .then(async () => {

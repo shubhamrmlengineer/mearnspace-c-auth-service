@@ -1,15 +1,19 @@
 import { expressjwt } from 'express-jwt'
 import { Config } from '../config'
 import { Request } from 'express'
-import { AuthCookie, IrefreshTokenPayload } from '../types'
-import { RefreshToken } from '../entity/RefreshToken'
+import {
+    AuthCookie,
+    IRefreshTokenPayload,
+    IRefreshTokenPayloadSub,
+} from '../types'
 import { AppDataSource } from '../config/data-source'
+import { RefreshToken } from '../entity/RefreshToken'
 import logger from '../config/logger'
 
 export default expressjwt({
     secret: Config.REFRESH_TOKEN_SECRET!,
     algorithms: ['HS256'],
-    getToken: (req: Request) => {
+    getToken(req: Request) {
         const { refreshToken } = req.cookies as AuthCookie
         return refreshToken
     },
@@ -18,20 +22,21 @@ export default expressjwt({
             const refreshTokenRepo = AppDataSource.getRepository(RefreshToken)
             const refreshToken = await refreshTokenRepo.findOne({
                 where: {
-                    id: Number((token?.payload as IrefreshTokenPayload)?.id),
+                    id: Number((token?.payload as IRefreshTokenPayload).id),
                     user: {
                         id: Number(
-                            (token?.payload as IrefreshTokenPayload)?.sub,
+                            (token?.payload as IRefreshTokenPayloadSub).sub,
                         ),
                     },
                 },
             })
             return refreshToken === null
-        } catch {
-            logger.error('Error while getting the refresh token:', {
-                id: (token?.payload as IrefreshTokenPayload)?.id,
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        } catch (err) {
+            logger.error('Error while getting the refresh token', {
+                id: (token?.payload as IRefreshTokenPayload).id,
             })
-            return true
         }
+        return true
     },
 })

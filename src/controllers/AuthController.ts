@@ -1,13 +1,13 @@
 import { NextFunction, Response } from 'express'
 import { AuthRequest, RegisterUserRequest } from '../types'
-import { UserService } from '../services/userService'
 import { Logger } from 'winston'
 import { Roles } from '../constants'
 import { validationResult } from 'express-validator'
 import { JwtPayload } from 'jsonwebtoken'
-import { TokenService } from '../services/tokenService'
 import createHttpError from 'http-errors'
-import { CredentialService } from '../services/credentialService'
+import { UserService } from '../services/UserService'
+import { TokenService } from '../services/TokenService'
+import { CredentialService } from '../services/CredentialService'
 
 export class AuthController {
     constructor(
@@ -28,7 +28,7 @@ export class AuthController {
             return res.status(400).json({ errors: result.array() })
         }
 
-        const { firstName, lastName, email, password } = req.body
+        const { firstName, lastName, email, password, role } = req.body
 
         this.logger.debug('Registering user', { firstName, lastName, email })
         try {
@@ -37,10 +37,10 @@ export class AuthController {
                 lastName,
                 email,
                 password,
-                role: Roles.CUSTOMER,
+                role: role || Roles.CUSTOMER,
             })
 
-            this.logger.info('User has been registered', { userId: user?.id })
+            this.logger.info('User has been registered', { userId: user.id })
 
             const payload: JwtPayload = {
                 sub: String(user?.id),
@@ -92,7 +92,7 @@ export class AuthController {
 
         try {
             // check if username (email) exist in database
-            const user = await this.userService.findByEmail(email)
+            const user = await this.userService.findByEmailWithPassword(email)
             if (!user) {
                 const error = createHttpError(
                     400,

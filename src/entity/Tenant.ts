@@ -1,15 +1,15 @@
 import {
+    Column,
+    CreateDateColumn,
     Entity,
     PrimaryGeneratedColumn,
     UpdateDateColumn,
-    CreateDateColumn,
-    Column,
 } from 'typeorm'
 
 @Entity({ name: 'tenants' })
 export class Tenant {
     @PrimaryGeneratedColumn()
-    id!: number
+    id: number
 
     @Column('varchar', { length: 100 })
     name: string
@@ -18,8 +18,8 @@ export class Tenant {
     address: string
 
     @UpdateDateColumn()
-    updatedAt!: number
+    updatedAt: number
 
     @CreateDateColumn()
-    createdAt!: number
+    createdAt: number
 }

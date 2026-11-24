@@ -1,26 +1,26 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from 'typeorm'
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm'
 import { Tenant } from './Tenant'
 
 @Entity({ name: 'users' })
 export class User {
     @PrimaryGeneratedColumn()
-    id!: number
+    id: number
 
     @Column()
-    firstName!: string
+    firstName: string
 
     @Column()
-    lastName!: string
+    lastName: string
 
     @Column({ unique: true })
-    email!: string
+    email: string
+
+    @Column({ select: false })
+    password: string
 
     @Column()
-    password!: string
-
-    @Column()
-    role!: string
+    role: string
 
     @ManyToOne(() => Tenant)
-    tenant!: Tenant
+    tenant: Tenant | null
 }
