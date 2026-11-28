@@ -1,12 +1,10 @@
-const { createDefaultPreset } = require('ts-jest')
-
-const tsJestTransformCfg = createDefaultPreset().transform
-
-/** @type {import("jest").Config} **/
+/** @type {import('ts-jest').JestConfigWithTsJest} */
+// eslint-disable-next-line no-undef
 module.exports = {
-    testEnvironment: 'node',
-    transform: {
-        ...tsJestTransformCfg,
-    },
+    preset: "ts-jest",
+    testEnvironment: "node",
     verbose: true,
-}
+    collectCoverage: true,
+    coverageProvider: "v8",
+    collectCoverageFrom: ["src/**/*.ts", "!tests/**", "!**/node_modules/**"],
+};

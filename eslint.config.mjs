@@ -1,4 +1,5 @@
-// @ts-check
+
+ // @ts-check
 
 import js from '@eslint/js'
 import { defineConfig } from 'eslint/config'
@@ -14,20 +15,16 @@ export default defineConfig(
             'jest.config.js',
         ],
     },
-
     js.configs.recommended,
     ...tseslint.configs.recommendedTypeChecked,
-
     {
         files: ['src/**/*.ts', 'tests/**/*.ts'],
-
         languageOptions: {
             parserOptions: {
                 project: './tsconfig.eslint.json',
                 tsconfigRootDir: import.meta.dirname,
             },
         },
-
         rules: {
             '@typescript-eslint/no-misused-promises': 'off',
         },
