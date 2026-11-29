@@ -33,6 +33,7 @@
       "@types/supertest": "^7.2.1",
       "@types/winston": "^2.4.4",
       "eslint": "^9.39.5",
+      "globals": "^17.14.0",
       "husky": "^9.1.7",
       "jest": "^30.5.1",
       "lint-staged": "^16.4.0",
@@ -48,9 +49,9 @@
    },
    "lint-staged": {
       "*.ts": [
-            "prettier --write",
-            "eslint --fix"
-        ]
+         "prettier --write",
+         "eslint --fix"
+      ]
    },
    "dependencies": {
       "bcrypt": "^6.0.0",
