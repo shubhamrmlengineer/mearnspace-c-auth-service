@@ -11,6 +11,9 @@ import { Config } from "./config";
 // import path from 'path'
 
 const app = express();
+
+// Disable Express framework version disclosure
+app.disable("x-powered-by");
 // app.use(
 //     '/.well-known',
 //     express.static(path.resolve(process.cwd(), 'public/.well-known'), {
